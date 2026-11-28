@@ -139,6 +139,15 @@ End Sub
 ' 2. COMMON BORDER PROCEDURE
 ' ======================================================
 
+Private Function RubleNumberFormat() As String
+
+    RubleNumberFormat = "#,##0.00 """ & ChrW(&H440) & _
+                        ChrW(&H443) & ChrW(&H431) & _
+                        ChrW(&H2E) & """"
+
+End Function
+
+
 Private Sub ApplyBorders(ByVal r As Range)
 
     r.Borders(xlDiagonalDown).LineStyle = xlNone
@@ -785,7 +794,7 @@ Public Sub Itog()
         ws.Cells(firstRow + 1, lastCol), _
         ws.Cells(lastRow, lastCol))
 
-    sumRange.NumberFormat = "$#,##0.00"
+    sumRange.NumberFormat = RubleNumberFormat()
 
     ' 6. Calculate the total
 
@@ -797,7 +806,7 @@ Public Sub Itog()
                    sumRange.Address(False, False) & ")"
 
         .Font.Bold = True
-        .NumberFormat = "$#,##0.00"
+        .NumberFormat = RubleNumberFormat()
 
     End With
 
@@ -812,7 +821,8 @@ Public Sub Itog()
 
     With totalLabelRange
 
-        .Value = "TOTAL"
+        .Value = ChrW(&H418) & ChrW(&H422) & _
+                 ChrW(&H41E) & ChrW(&H413) & ChrW(&H41E)
         .Font.Bold = True
         .HorizontalAlignment = xlRight
         .VerticalAlignment = xlCenter
