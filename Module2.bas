@@ -10,6 +10,7 @@ Private Const BUTTON_PREFIX As String = "VBA_BTN_"
 Public Sub CreateButtons()
     Dim missing As String
     Dim created As Long
+    Dim message As String
 
     On Error GoTo ErrorHandler
     Application.ScreenUpdating = False
@@ -34,7 +35,6 @@ Public Sub CreateButtons()
 
     Application.ScreenUpdating = True
 
-    Dim message As String
     message = "Buttons created: " & created & vbCrLf & vbCrLf & _
               "Practice: 9 buttons" & vbCrLf & _
               "Diagram: Create Chart" & vbCrLf & _
@@ -73,7 +73,7 @@ Private Function AddButtonsForSheet(ByVal sheetName As String, _
     End If
 
     For i = LBound(captions) To UBound(captions)
-        AddMacroButton ws, "VBA_BTN_" & Format$(AddButtonsForSheet + i + 1, "000") & "_" & CStr(i + 1), _
+        AddMacroButton ws, "VBA_BTN_" & CStr(macros(i)), _
                        CStr(captions(i)), CStr(macros(i)), i
         AddButtonsForSheet = AddButtonsForSheet + 1
     Next i
